@@ -17,7 +17,7 @@ public class PlayerSuggestionProvider implements SuggestionProvider<FabricClient
 
         String partialQuery = builder.getRemainingLowerCase();
 
-        Collection<String> playerNames = source.getOnlinePlayerNames();
+        Collection<String> playerNames = source.onlinePlayerNames();
 
         for (String playerName : playerNames) {
             if (playerName.toLowerCase().startsWith(partialQuery)) {

@@ -27,6 +27,8 @@ import java.util.regex.Pattern;
 
 @Mixin(ChatListener.class)
 public class ChatMixin {
+    @Unique
+    private final int playernameCharacterLimit = 20; // a minecraft name should not be longer than 16
 
     @Inject(method = "handleSystemMessage", at = @At("HEAD"))
     public void onMessage(Component message, boolean overlay, CallbackInfo ci) {
@@ -129,14 +131,15 @@ public class ChatMixin {
         // 1. Try Translatable content (vanilla join/rename messages)
         if (message.getContents() instanceof TranslatableContents translatable) {
             if (translatable.getArgs().length > 0) {
-                return translatable.getArgument(0).getString();
+
+                return translatable.getArgument(0).getString(this.playernameCharacterLimit);
             }
         }
 
         for (Component sibling : message.getSiblings()) {
             if (sibling.getContents() instanceof TranslatableContents translatable) {
                 if (translatable.getArgs().length > 0) {
-                    return translatable.getArgument(0).getString();
+                    return translatable.getArgument(0).getString(this.playernameCharacterLimit);
                 }
             }
         }
